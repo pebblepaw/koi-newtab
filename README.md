@@ -24,16 +24,9 @@ This port reworks it as a standalone Manifest V3 extension for Chrome and Dia:
 
 Click the sliders icon in the bottom-right corner of any new tab to customize the pond:
 
-<table align="center">
-  <tr>
-    <td align="center">
-      <img src="docs/assets/pond-settings-time.png" width="460" alt="Pond settings card showing Greeting with custom name and Search bar toggle" />
-    </td>
-    <td align="center">
-      <img src="docs/assets/pond-settings-messages.png" width="460" alt="Pond settings card expanded to the editable Messages list with YAML import and export" />
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img width="960" alt="Pond settings card animations: custom name, editable messages, and search bar toggle" src="docs/assets/pond-settings.gif" />
+</p>
 
 - **Independent toggles:** show or hide the greeting and the in-page search bar separately. New installs open with a quiet time-of-day greeting and the search bar hidden so the pond has room to breathe.
 - **Custom display name:** type your own name directly in the card (for example, `Good evening, Juno.`) without importing anything from your browser profile.

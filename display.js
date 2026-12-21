@@ -121,10 +121,13 @@
     defaultSnapshot: []
   };
 
-  function applyDisplay() {
+  function applyDisplay(shouldFocusSearch = false) {
     greetingHeading.hidden = display.greeting === false;
     pondSearch.hidden = display.search !== true;
     if (pondSearch.hidden && searchStatus) searchStatus.hidden = true;
+    if (shouldFocusSearch && !pondSearch.hidden && !dialog.open && pondSearch.elements?.q) {
+      pondSearch.elements.q.focus({ preventScroll: true });
+    }
   }
 
   function flashStatus(message) {
@@ -397,5 +400,5 @@
     }
   });
 
-  applyDisplay();
+  applyDisplay(true);
 })();
