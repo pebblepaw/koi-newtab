@@ -2,7 +2,7 @@
 
 An unofficial Dia implementation of [Koi New Tab by aliplfrh](https://github.com/aliplfrh/koi-newtab), the animated ASCII pond originally made for Helium.
 
-![A screen recording of the animated koi pond running in Dia](demo.gif)
+![Clicking the animated koi pond in Dia sends ripples across the water](demo.gif)
 
 Open the pond with a keyboard shortcut and type straight into its search box once the page is ready. For **⌘T**, bind Koi’s command in Dia and move Dia’s built-in New Tab action to another key. This opens the pond directly. The sidebar’s **+ New** button uses a redirect from Dia’s built-in start page, so it can take a moment longer.
 
