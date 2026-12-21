@@ -12,11 +12,15 @@ An unofficial Chrome and Dia implementation of [Koi New Tab by aliplfrh](https:/
 
 ### Chrome
 
-Press **⌘T** on Mac or **Ctrl+T** on Windows or Linux. Chrome replaces its new-tab page directly. Choose **Keep it** if Chrome asks you to confirm the replacement. It usually focuses the address bar first, so you can type there immediately or click the pond’s search field. If another new-tab extension controls the page, disable that extension to use Koi.
+Press **⌘T** on Mac or **Ctrl+T** on Windows or Linux. Chrome replaces its new-tab page directly. Choose **Keep it** if Chrome asks you to confirm the replacement. Start typing in Chrome’s focused address bar for its native autocomplete. If another new-tab extension controls the page, disable that extension to use Koi.
 
 ### Dia
 
-The sidebar’s **+ New** button opens the pond via a redirect. For faster **⌘T** access, open **Dia → Settings → Shortcuts** and give the built-in **New Tab** action a different shortcut. Then open `dia://extensions/shortcuts` and assign **⌘T** to **Open Koi in a new tab** with scope **In Dia**. If you use multiple profiles, check the extension and shortcut in each profile where you want Koi.
+The sidebar’s **+ New** button opens the pond via a redirect. For faster **⌘T** access, open **Dia → Settings → Shortcuts** and give the built-in **New Tab** action a different shortcut. Then open `dia://extensions/shortcuts` and assign **⌘T** to **Open Koi in a new tab** with scope **In Dia**. Dia gives focus to the page when Koi opens. Press **⌘L** to focus Dia’s command bar for native autocomplete. If you use multiple profiles, check the extension and shortcut in each profile where you want Koi.
+
+## Pond settings
+
+New installations open with just the pond. Use the sliders button at the bottom right to turn on **Show greeting** or **Show search bar** independently, then click **Save**. The optional search box submits a query when you press Enter. The browser address bar provides native URL and history autocomplete.
 
 ## Privacy
 

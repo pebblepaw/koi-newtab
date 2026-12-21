@@ -33,11 +33,37 @@ def build(source, browser=None):
     layout = replace_once(layout, ' action="https://search.brave.com/search"', "")
     layout = replace_once(layout, "form-action https:", "form-action 'none'")
     layout = replace_once(layout, "Search the web with Brave", "Search the web")
-    layout = replace_once(layout, 'type="search" required', 'type="search" autofocus required')
+    layout = replace_once(layout, "<h1></h1>", "<h1 hidden></h1>")
+    layout = replace_once(layout, '<form id="search"', '<form id="search" hidden')
+    layout = replace_once(layout, 'aria-label="Greeting settings"', 'aria-label="Pond settings"')
+    layout = replace_once(layout, '<h2 id="settings-title">Greeting</h2>',
+                          '<h2 id="settings-title">Pond settings</h2>')
+    layout = replace_once(
+        layout,
+        '      <p>Pick what the pond says when you open a tab.</p>',
+        '      <fieldset>\n'
+        '        <legend>Display</legend>\n'
+        '        <label><input id="show-greeting" type="checkbox"> Show greeting</label>\n'
+        '        <label><input id="show-search" type="checkbox"> Show search bar</label>\n'
+        '      </fieldset>\n'
+        '      <div id="greeting-options" hidden>',
+    )
+    layout = replace_once(
+        layout,
+        '      <div class="actions">',
+        '      </div>\n      <div class="actions">',
+    )
+    layout = replace_once(
+        layout,
+        '.sheet input[type=radio]',
+        '.sheet input[type=radio], .sheet input[type=checkbox]',
+    )
     layout = replace_once(
         layout,
         '  <script src="pond.js" defer></script>',
-        '  <script src="search.js" defer></script>\n  <script src="pond.js" defer></script>',
+        '  <script src="display.js" defer></script>\n'
+        '  <script src="search.js" defer></script>\n'
+        '  <script src="pond.js" defer></script>',
     )
     layout = replace_once(
         layout,
@@ -73,7 +99,8 @@ def write_extension(output, browser, layout, pond):
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (output / "index.html").write_text(layout, encoding="utf-8")
     (output / "pond.js").write_text(pond, encoding="utf-8")
-    shutil.copyfile(ROOT / "search.js", output / "search.js")
+    for name in ("display.js", "search.js"):
+        shutil.copyfile(ROOT / name, output / name)
     print(f"Load unpacked in {browser.title()}: {output}")
 
 
