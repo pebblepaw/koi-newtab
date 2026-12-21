@@ -1,25 +1,16 @@
 {
   "manifest_version": 3,
-  "name": "Koi New Tab for Dia",
-  "version": "1.3.0",
+  "name": "Koi New Tab for Chrome",
+  "version": "1.4.0",
   "description": "A local ASCII koi pond on new tabs.",
   "permissions": [
-    "tabs",
     "search"
   ],
-  "background": {
-    "service_worker": "background.js"
-  },
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
   "incognito": "not_allowed",
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none';"
-  },
-  "commands": {
-    "open-koi": {
-      "description": "Open Koi in a new tab"
-    }
   }
 }
