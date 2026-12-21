@@ -13,7 +13,7 @@ PROFILE = '<script type="application/json" id="profile">{}</script>'
 
 DIALOG_MARKUP = """  <dialog id="settings" aria-labelledby="settings-title">
     <div class="sheet">
-      <h2 id="settings-title">Tend the pond</h2>
+      <h2 id="settings-title">Pond settings</h2>
 
       <div id="greeting-card" class="stone-card is-active">
         <div class="stone-row">

@@ -4,7 +4,7 @@
   // Optional power-user toggle: set to true to show Import/Export .yaml buttons in the UI.
   // Dragging and dropping a .yaml file onto the Messages box works either way.
   const SHOW_YAML_BUTTONS = false;
-  const CLOSE_MS = 310;
+  const CLOSE_MS = 160;
 
   const displayKey = 'koi-display';
   const greetingKey = 'greeting';
@@ -166,7 +166,7 @@
       greetingSub.textContent = koi.timeGreeting(new Date().getHours(), cleanName);
       greetingSub.classList.remove('is-muted');
     } else if (lines.length === 0) {
-      greetingSub.textContent = 'Type a line below, or uses time of day';
+      greetingSub.textContent = 'Type a line below, or uses default messages';
       greetingSub.classList.add('is-muted');
     } else {
       const label = draft.useDefaultDeck
@@ -301,7 +301,6 @@
     linesBox.value = draft.defaultSnapshot.join('\n');
     draft.useDefaultDeck = true;
     syncDraftUI();
-    flashStatus('Restored built-in pond messages');
   });
 
   if (importBtn) importBtn.addEventListener('click', () => yamlFile.click());

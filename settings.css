@@ -12,8 +12,8 @@
   --pond-line: rgba(255, 255, 255, 0.08);
   --pond-line-strong: rgba(255, 255, 255, 0.14);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  /* 0.5x dreamy pond pace (2x duration multiplier) */
-  --speed: 2;
+  /* 1.0x crisp ease-out pace */
+  --speed: 1;
 }
 
 #search-status {
