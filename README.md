@@ -16,7 +16,7 @@ This port reworks it as a standalone Manifest V3 extension for Chrome and Dia:
 | --- | --- | --- |
 | Runtime | Local Python/Tkinter app + `chrome://flags/#custom-ntp` | Native Manifest V3 extension (`dist/chrome` and `dist/dia`) |
 | Default new tab | Rotating greeting deck, search bar, bookmark shortcuts | Quiet time-of-day greeting, search bar hidden, open pond |
-| Pond settings | Greeting mode only (rotate / time of day / custom lines) | Nested Bento Stones card with independent greeting & search toggles, custom display name, editable message list, and YAML import/export |
+| Pond settings | Greeting mode only (rotate / time of day / custom lines) | Nested Bento Stones card with independent greeting & search toggles, custom display name, and an editable message list |
 | Search | Hardcoded Brave fallback / Helium profile scrape | Your browser's actual default search engine via `chrome.search.query` |
 | Data access | Reads Helium profile, display name, bookmarks, and shortcuts | Local-only, zero profile scraping, strict `connect-src 'none'` CSP |
 
@@ -38,7 +38,7 @@ Click the sliders icon in the bottom-right corner of any new tab to customize th
 - **Independent toggles:** show or hide the greeting and the in-page search bar separately. New installs open with a quiet time-of-day greeting and the search bar hidden so the pond has room to breathe.
 - **Custom display name:** type your own name directly in the card (for example, `Good evening, Juno.`) without importing anything from your browser profile.
 - **Time of day or editable Messages:** keep a calm time-of-day greeting, or switch to **Messages** to preview and edit the rotating pond lines directly (use `{name}` wherever you want your name inserted, click **Clear all** to write from scratch, or **Reset defaults** anytime).
-- **Optional YAML import/export:** drop a `.yaml` file onto the editor or use **Import .yaml** / **Export .yaml** to back up and edit your deck in your own text editor:
+- **Optional YAML backup (power users):** drag and drop a `.yaml` file straight onto the Messages box (or set `SHOW_YAML_BUTTONS = true` in `display.js` to show Import/Export buttons) if you like backing up your lines in a text editor:
 
 ```yaml
 name: "Juno"

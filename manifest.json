@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Koi New Tab for Chrome",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "A local ASCII koi pond on new tabs.",
   "permissions": [
     "search"

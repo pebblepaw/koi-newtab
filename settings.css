@@ -12,6 +12,8 @@
   --pond-line: rgba(255, 255, 255, 0.08);
   --pond-line-strong: rgba(255, 255, 255, 0.14);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* 0.7x calm pond pace (1 / 0.7 ~= 1.43 duration multiplier) */
+  --speed: 1.43;
 }
 
 #search-status {
@@ -33,27 +35,27 @@ dialog#settings {
   opacity: 0;
   transform: scale(0.96) translateY(5px);
   transition:
-    opacity 150ms var(--ease-out),
-    transform 150ms var(--ease-out);
+    opacity calc(150ms * var(--speed)) var(--ease-out),
+    transform calc(150ms * var(--speed)) var(--ease-out);
 }
 
 dialog#settings.is-open {
   opacity: 1;
   transform: scale(1) translateY(0);
   transition:
-    opacity 240ms var(--ease-out),
-    transform 240ms var(--ease-out);
+    opacity calc(240ms * var(--speed)) var(--ease-out),
+    transform calc(240ms * var(--speed)) var(--ease-out);
 }
 
 dialog#settings::backdrop {
   background: rgba(13, 13, 13, 0.74);
   opacity: 0;
-  transition: opacity 150ms var(--ease-out);
+  transition: opacity calc(150ms * var(--speed)) var(--ease-out);
 }
 
 dialog#settings.is-open::backdrop {
   opacity: 1;
-  transition: opacity 220ms var(--ease-out);
+  transition: opacity calc(220ms * var(--speed)) var(--ease-out);
 }
 
 /* Sheet layout */
@@ -70,19 +72,20 @@ dialog#settings.is-open::backdrop {
   color: var(--pond-cream);
 }
 
-/* Warm focus rings (replaces jarring OS blue) */
-dialog#settings button:focus-visible,
-dialog#settings input:focus-visible,
-dialog#settings textarea:focus-visible {
+/* Warm focus rings on buttons (replaces jarring OS blue) */
+dialog#settings button:focus-visible {
   outline: 1.5px solid var(--pond-gold);
   outline-offset: 2px;
 }
 
-.pond-input:focus-visible,
-.sheet textarea:focus-visible {
+/* Full 4-sided inset focus highlight on text inputs & textarea (never clipped by drawer overflow) */
+dialog#settings .pond-input:focus,
+dialog#settings .pond-input:focus-visible,
+dialog#settings textarea#greeting-lines:focus,
+dialog#settings textarea#greeting-lines:focus-visible {
   outline: none;
-  border-color: #898579;
-  box-shadow: 0 0 0 2px rgba(216, 201, 168, 0.14);
+  border-color: var(--pond-gold);
+  box-shadow: inset 0 0 0 1px rgba(216, 201, 168, 0.34);
 }
 
 /* Recessed Bento Stone cards */
@@ -91,7 +94,7 @@ dialog#settings textarea:focus-visible {
   border: 1px solid var(--pond-line);
   border-radius: 12px;
   padding: 12px 14px;
-  transition: border-color 200ms ease;
+  transition: border-color calc(200ms * var(--speed)) ease;
 }
 
 .stone-card + .stone-card {
@@ -146,9 +149,9 @@ dialog#settings textarea:focus-visible {
   flex: none;
   cursor: pointer;
   transition:
-    background-color 180ms var(--ease-out),
-    border-color 180ms var(--ease-out),
-    transform 120ms var(--ease-out);
+    background-color calc(180ms * var(--speed)) var(--ease-out),
+    border-color calc(180ms * var(--speed)) var(--ease-out),
+    transform calc(120ms * var(--speed)) var(--ease-out);
 }
 
 .pond-switch::after {
@@ -161,8 +164,8 @@ dialog#settings textarea:focus-visible {
   border-radius: 50%;
   background: #b8b4aa;
   transition:
-    transform 200ms var(--ease-out),
-    background-color 180ms var(--ease-out);
+    transform calc(200ms * var(--speed)) var(--ease-out),
+    background-color calc(180ms * var(--speed)) var(--ease-out);
 }
 
 .pond-switch[aria-checked="true"] {
@@ -183,7 +186,7 @@ dialog#settings textarea:focus-visible {
 .pond-drawer {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 260ms var(--ease-out);
+  transition: grid-template-rows calc(260ms * var(--speed)) var(--ease-out);
 }
 
 .pond-drawer.is-open {
@@ -196,16 +199,16 @@ dialog#settings textarea:focus-visible {
   opacity: 0;
   transform: translateY(-4px);
   transition:
-    opacity 120ms var(--ease-out),
-    transform 160ms var(--ease-out);
+    opacity calc(120ms * var(--speed)) var(--ease-out),
+    transform calc(160ms * var(--speed)) var(--ease-out);
 }
 
 .pond-drawer.is-open > .pond-drawer-inner {
   opacity: 1;
   transform: translateY(0);
   transition:
-    opacity 220ms var(--ease-out) 35ms,
-    transform 240ms var(--ease-out) 20ms;
+    opacity calc(220ms * var(--speed)) var(--ease-out) calc(35ms * var(--speed)),
+    transform calc(240ms * var(--speed)) var(--ease-out) calc(20ms * var(--speed));
 }
 
 .drawer-body {
@@ -239,7 +242,7 @@ dialog#settings textarea:focus-visible {
   background: var(--pond-well);
   color: var(--pond-cream);
   font: 13px/1 'Segoe UI', system-ui, -apple-system, sans-serif;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition: border-color calc(160ms * var(--speed)) ease, box-shadow calc(160ms * var(--speed)) ease;
 }
 
 .pond-input::placeholder {
@@ -268,7 +271,7 @@ dialog#settings textarea:focus-visible {
   border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
   pointer-events: none;
-  transition: transform 220ms var(--ease-out);
+  transition: transform calc(220ms * var(--speed)) var(--ease-out);
 }
 
 .pond-seg[data-mode="messages"] .pond-seg-thumb {
@@ -287,7 +290,7 @@ dialog#settings textarea:focus-visible {
   color: var(--pond-muted);
   font: 12.5px/1 'Segoe UI', system-ui, -apple-system, sans-serif;
   cursor: pointer;
-  transition: color 160ms ease;
+  transition: color calc(160ms * var(--speed)) ease;
 }
 
 .pond-seg-btn[aria-pressed="true"] {
@@ -332,12 +335,12 @@ dialog#settings textarea:focus-visible {
   background: var(--pond-well);
   color: var(--pond-ink);
   font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition: border-color calc(160ms * var(--speed)) ease, box-shadow calc(160ms * var(--speed)) ease;
 }
 
 .sheet textarea#greeting-lines.is-drop {
   border-color: var(--pond-gold);
-  box-shadow: 0 0 0 2px rgba(216, 201, 168, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(216, 201, 168, 0.34);
 }
 
 .sheet textarea#greeting-lines::placeholder {
@@ -349,7 +352,6 @@ dialog#settings textarea:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  flex-wrap: wrap;
   margin-inline: -8px;
 }
 
@@ -370,9 +372,9 @@ dialog#settings textarea:focus-visible {
   font: 12px/1 'Segoe UI', system-ui, -apple-system, sans-serif;
   cursor: pointer;
   transition:
-    color 150ms ease,
-    background-color 150ms ease,
-    transform 120ms var(--ease-out);
+    color calc(150ms * var(--speed)) ease,
+    background-color calc(150ms * var(--speed)) ease,
+    transform calc(120ms * var(--speed)) var(--ease-out);
 }
 
 .pond-ghost:hover {
@@ -414,8 +416,8 @@ dialog#settings textarea:focus-visible {
   color: var(--pond-ink);
   font: 13.5px/1 'Segoe UI', system-ui, -apple-system, sans-serif;
   transition:
-    background-color 160ms ease,
-    transform 140ms var(--ease-out);
+    background-color calc(160ms * var(--speed)) ease,
+    transform calc(140ms * var(--speed)) var(--ease-out);
 }
 
 .sheet .actions button:hover {

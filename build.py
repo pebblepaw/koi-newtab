@@ -43,17 +43,14 @@ DIALOG_MARKUP = """  <dialog id="settings" aria-labelledby="settings-title">
                   <div class="messages-wrap">
                     <div class="messages-hint">
                       <span>One per line. Use <code>{name}</code> for your name.</span>
-                      <span id="lines-count">0 / 40 lines</span>
                     </div>
                     <textarea id="greeting-lines" rows="5" maxlength="6000" spellcheck="false" placeholder="Take a slow breath, {name}.&#10;Watch the gold koi for a second."></textarea>
                     <div class="messages-bar">
+                      <button type="button" id="clear-lines" class="pond-ghost">Clear all</button>
                       <div class="messages-tools">
-                        <button type="button" id="clear-lines" class="pond-ghost">Clear all</button>
+                        <button type="button" id="import-yaml" class="pond-ghost" hidden>Import .yaml</button>
+                        <button type="button" id="export-yaml" class="pond-ghost" hidden>Export .yaml</button>
                         <button type="button" id="reset-lines" class="pond-ghost" hidden>Reset defaults</button>
-                      </div>
-                      <div class="messages-tools">
-                        <button type="button" id="import-yaml" class="pond-ghost">Import .yaml</button>
-                        <button type="button" id="export-yaml" class="pond-ghost">Export .yaml</button>
                       </div>
                     </div>
                     <div id="yaml-status" class="yaml-status" role="status" aria-live="polite" hidden></div>

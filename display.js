@@ -1,6 +1,11 @@
 'use strict';
 
 (() => {
+  // Optional power-user toggle: set to true to show Import/Export .yaml buttons in the UI.
+  // Dragging and dropping a .yaml file onto the Messages box works either way.
+  const SHOW_YAML_BUTTONS = false;
+  const CLOSE_MS = 220;
+
   const displayKey = 'koi-display';
   const greetingKey = 'greeting';
   const koi = window.__koi;
@@ -21,7 +26,6 @@
   const segButtons = [...document.querySelectorAll('[data-seg-mode]')];
   const messagesDrawer = document.querySelector('#messages-drawer');
   const linesBox = document.querySelector('#greeting-lines');
-  const linesCount = document.querySelector('#lines-count');
   const clearBtn = document.querySelector('#clear-lines');
   const resetBtn = document.querySelector('#reset-lines');
   const importBtn = document.querySelector('#import-yaml');
@@ -36,6 +40,10 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let closeTimer = null;
   let statusTimer = null;
+  let backdropPointerDown = false;
+
+  if (importBtn) importBtn.hidden = !SHOW_YAML_BUTTONS;
+  if (exportBtn) exportBtn.hidden = !SHOW_YAML_BUTTONS;
 
   function readDisplay() {
     try {
@@ -146,7 +154,6 @@
 
     const lines = cleanLines(linesBox.value);
     const isModified = !draft.useDefaultDeck && !sameLines(lines, draft.defaultSnapshot);
-    linesCount.textContent = `${lines.length} / 40 lines`;
     clearBtn.hidden = lines.length === 0;
     resetBtn.hidden = !isModified && lines.length > 0;
 
@@ -205,7 +212,7 @@
     if (reducedMotion.matches) {
       finish();
     } else {
-      closeTimer = setTimeout(finish, 155);
+      closeTimer = setTimeout(finish, CLOSE_MS);
     }
   }
 
@@ -238,12 +245,20 @@
     closeDialog();
   });
 
+  // Only dismiss on backdrop click if pointerdown ALSO began on the backdrop
+  // (prevents textarea resize-drags or text selections ending outside from closing the dialog)
+  dialog.addEventListener('pointerdown', event => {
+    backdropPointerDown = event.target === dialog;
+  });
+
   dialog.addEventListener('click', event => {
-    if (event.target === dialog) closeDialog();
+    if (backdropPointerDown && event.target === dialog) closeDialog();
+    backdropPointerDown = false;
   });
 
   dialog.addEventListener('close', () => {
     dialog.classList.remove('is-open');
+    backdropPointerDown = false;
     tuneBtn.focus();
   });
 
@@ -289,21 +304,23 @@
     flashStatus('Restored built-in pond messages');
   });
 
-  importBtn.addEventListener('click', () => yamlFile.click());
+  if (importBtn) importBtn.addEventListener('click', () => yamlFile.click());
 
-  yamlFile.addEventListener('change', async () => {
-    const file = yamlFile.files?.[0];
-    if (!file) return;
-    try {
-      const text = await file.text();
-      loadYamlText(text, file.name);
-    } catch {
-      flashStatus('Could not read file');
-    }
-    yamlFile.value = '';
-  });
+  if (yamlFile) {
+    yamlFile.addEventListener('change', async () => {
+      const file = yamlFile.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        loadYamlText(text, file.name);
+      } catch {
+        flashStatus('Could not read file');
+      }
+      yamlFile.value = '';
+    });
+  }
 
-  // Drag-and-drop .yaml / .txt directly onto the messages editor
+  // Drag-and-drop .yaml / .txt directly onto the messages editor (kept as quiet power-user backup)
   linesBox.addEventListener('dragover', event => {
     event.preventDefault();
     linesBox.classList.add('is-drop');
@@ -322,20 +339,22 @@
     }
   });
 
-  exportBtn.addEventListener('click', () => {
-    const lines = cleanLines(linesBox.value);
-    const yaml = serializeSimpleYaml(draft.name, lines);
-    const blob = new Blob([yaml], { type: 'text/yaml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'koi-greetings.yaml';
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    flashStatus('Saved koi-greetings.yaml');
-  });
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      const lines = cleanLines(linesBox.value);
+      const yaml = serializeSimpleYaml(draft.name, lines);
+      const blob = new Blob([yaml], { type: 'text/yaml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'koi-greetings.yaml';
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      flashStatus('Saved koi-greetings.yaml');
+    });
+  }
 
   saveBtn.addEventListener('click', () => {
     display = { greeting: draft.greeting, search: draft.search };
@@ -354,7 +373,6 @@
         savedLines = lines;
       }
     } else if (!isDefault && lines.length > 0) {
-      // Preserve user's custom lines even when switched to Time of day
       savedLines = lines;
     }
 
