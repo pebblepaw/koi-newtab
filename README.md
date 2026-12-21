@@ -20,7 +20,7 @@ The sidebar’s **+ New** button opens the pond via a redirect. For faster **⌘
 
 ## Pond settings
 
-New installations open with just the pond. Use the sliders button at the bottom right to turn on **Show greeting** or **Show search bar** independently, then click **Save**. The optional search box submits a query when you press Enter. The browser address bar provides native URL and history autocomplete.
+New installations show a time-of-day greeting with the search bar hidden. Use the sliders button at the bottom right to change the greeting or show the search bar, then click **Save**. The optional search box submits a query when you press Enter. The browser address bar provides native URL and history autocomplete.
 
 ## Privacy
 

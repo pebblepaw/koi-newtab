@@ -74,6 +74,9 @@ def build(source, browser=None):
     start = pond.index("const searchForm =")
     end = pond.index("function greetings", start)
     pond = pond[:start] + pond[end:]
+    pond = replace_once(pond, "saved.mode : 'rotate'", "saved.mode : 'plain'")
+    pond = replace_once(pond, "return {mode: 'rotate', lines: []}", "return {mode: 'plain', lines: []}")
+    pond = replace_once(pond, "?.value || 'rotate'", "?.value || 'plain'")
 
     if browser == "both":
         for target in ("chrome", "dia"):

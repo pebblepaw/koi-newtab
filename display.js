@@ -18,7 +18,7 @@ function readDisplay() {
 let display = readDisplay();
 
 function applyDisplay() {
-  greetingHeading.hidden = display.greeting !== true;
+  greetingHeading.hidden = display.greeting === false;
   pondSearch.hidden = display.search !== true;
   if (pondSearch.hidden) document.querySelector('#search-status').hidden = true;
 }
@@ -28,7 +28,7 @@ function previewGreetingOptions() {
 }
 
 document.querySelector('#tune').addEventListener('click', () => {
-  greetingToggle.checked = display.greeting === true;
+  greetingToggle.checked = display.greeting !== false;
   searchToggle.checked = display.search === true;
   previewGreetingOptions();
 });
