@@ -12,8 +12,8 @@
   --pond-line: rgba(255, 255, 255, 0.08);
   --pond-line-strong: rgba(255, 255, 255, 0.14);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  /* 0.7x calm pond pace (1 / 0.7 ~= 1.43 duration multiplier) */
-  --speed: 1.43;
+  /* 0.5x dreamy pond pace (2x duration multiplier) */
+  --speed: 2;
 }
 
 #search-status {
@@ -69,7 +69,7 @@ dialog#settings.is-open::backdrop {
   margin: 0 0 14px;
   font: 400 20px/1.2 Georgia, serif;
   letter-spacing: -0.01em;
-  color: var(--pond-cream);
+  color: #bcb6aa;
 }
 
 /* Warm focus rings on buttons (replaces jarring OS blue) */

@@ -4,7 +4,7 @@
   // Optional power-user toggle: set to true to show Import/Export .yaml buttons in the UI.
   // Dragging and dropping a .yaml file onto the Messages box works either way.
   const SHOW_YAML_BUTTONS = false;
-  const CLOSE_MS = 220;
+  const CLOSE_MS = 310;
 
   const displayKey = 'koi-display';
   const greetingKey = 'greeting';
@@ -166,7 +166,7 @@
       greetingSub.textContent = koi.timeGreeting(new Date().getHours(), cleanName);
       greetingSub.classList.remove('is-muted');
     } else if (lines.length === 0) {
-      greetingSub.textContent = 'Empty (falls back to time of day)';
+      greetingSub.textContent = 'Type a line below, or uses time of day';
       greetingSub.classList.add('is-muted');
     } else {
       const label = draft.useDefaultDeck

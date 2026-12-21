@@ -22,8 +22,6 @@ chrome.tabs.onCreated.addListener(tab => showPond(tab.id, tab.pendingUrl || tab.
 
 chrome.commands.onCommand.addListener(command => {
   if (command === 'open-koi') {
-    // Creating a new tab without an explicit url lets Chromium/Dia keep focus in the top address bar
-    // while chrome_url_overrides (or showPond) loads the koi pond.
-    chrome.tabs.create({});
+    chrome.tabs.create({url: pondUrl});
   }
 });
